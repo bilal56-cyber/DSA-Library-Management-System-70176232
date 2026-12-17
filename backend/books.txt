@@ -1,0 +1,2 @@
+1|harry potter|bilal ahmad|scifi|Issued
+2|Pride and Prejudice|Jane Austen|classical fiction|Available

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library Management System</h1>
+    <p>Data Structures Project: Linked List · Queue · Stack · Binary Search Tree</p>
+  </header>
+
+  <main>
+    <!-- Dashboard counters -->
+    <section class="stats">
+      <div class="stat"><span id="total">0</span>Total books</div>
+      <div class="stat"><span id="requested">0</span>Requested</div>
+      <div class="stat"><span id="issued">0</span>Issued</div>
+      <div class="stat"><span id="treeHeight">0</span>BST height</div>
+    </section>
+
+    <div class="grid">
+      <!-- Add a book -->
+      <section class="card">
+        <h2>Add book</h2>
+        <form id="addForm">
+          <label>Title <input id="title" required maxlength="60"></label>
+          <label>Author <input id="author" required maxlength="40"></label>
+          <label>Category <input id="category" required maxlength="40"></label>
+          <button type="submit">Add book</button>
+        </form>
+        <p class="hint">Saved in the <b>Linked List</b> and added to the <b>BST</b> (sorted by title).</p>
+      </section>
+
+      <!-- Request queue -->
+      <section class="card">
+        <h2>Issue request queue <small>(FIFO)</small></h2>
+        <form id="requestForm" class="inline-form">
+          <input id="requestId" type="number" min="1" placeholder="Book ID" required>
+          <button type="submit">Request book</button>
+        </form>
+        <div id="queue" class="queue"></div>
+        <button id="issueBtn">Issue next book</button>
+        <p class="hint"><b>Enqueue</b> adds a request at the back. <b>Dequeue</b> takes the front request and <b>pushes</b> the book onto the history stack.</p>
+      </section>
+
+      <!-- History stack -->
+      <section class="card">
+        <h2>Issue history <small>(Stack, LIFO)</small></h2>
+        <div id="history" class="stack"></div>
+        <button id="returnBtn">Return last issued book</button>
+        <p class="hint"><b>Pop</b> removes the book on top and makes it available again.</p>
+      </section>
+
+      <!-- Search -->
+      <section class="card">
+        <h2>Search</h2>
+        <form id="searchForm">
+          <select id="searchType">
+            <option value="title">By title (BST)</option>
+            <option value="id">By ID (Linked List)</option>
+          </select>
+          <input id="searchText" placeholder="Enter title or ID" required>
+          <button type="submit">Search</button>
+        </form>
+        <div id="searchResult"></div>
+      </section>
+    </div>
+
+    <!-- All records -->
+    <section class="card">
+      <div class="row">
+        <h2>All books</h2>
+        <div>
+          <button class="tab active" data-view="books">Order added (Linked List)</button>
+          <button class="tab" data-view="sorted">A to Z (BST in-order)</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
